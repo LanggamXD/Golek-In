@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golek-In — Lengkapi Profil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EEF0FF',
+        'on-primary-soft': '#003EA8',
+        'primary-tint': '#DBE1FF',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-subtle': '#F1F5F9',
+        'lost-soft': '#FFEDEA',
+        'on-lost-soft': '#93000B',
+        'lost-accent': '#DC2626',
+        'orange-soft': '#FFEDE7',
+        'on-orange-soft': '#A73A00',
+        'found-soft': '#EEF0FF',
+        'on-found-soft': '#003EA8',
+        'returned-soft': '#DCFCE7',
+        'on-returned-soft': '#166534',
+        'whatsapp': '#15803D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-gradient-to-b from-primary-soft/50 via-surface to-surface px-lg py-2xl flex flex-col justify-between gap-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex-1 flex flex-col justify-center gap-2xl">
+      <!-- 1. Centered Clean Header -->
+      <header class="flex flex-col items-center text-center gap-sm pt-sm">
+        <h1 class="font-display text-display-lg-mobile text-on-surface tracking-tight text-balance" data-design-text-token="display-lg-mobile">Lengkapi Profil</h1>
+        <p class="font-body text-body-md text-on-surface-muted max-w-xs text-pretty" data-design-text-token="body-md">
+          Isi nomor WhatsApp agar pemilik atau penemu barang bisa menghubungimu.
+        </p>
+      </header>
+
+      <!-- 2. Unified Modern Card: User Summary + Simple Modern Form -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Formulir kelengkapan profil" class="flex flex-col gap-xl p-xl rounded-xl bg-surface-card border border-outline shadow-sm">
+        <!-- Compact Read-Only User Summary -->
+        <div class="flex items-center gap-md pb-lg border-b border-outline-subtle">
+          <!-- COMPONENT: avatar-image -->
+          <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Foto profil Raka Pratama" class="w-11 h-11 rounded-full overflow-hidden border border-outline bg-primary-soft shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBy0SeIqVQAPDSjRpeFCUxGa81_GlJVug26S5zJ3IXTQ2vyYcuRgPciNDkGI6RfkXyi7S3cLNWBNStSYgltZb41r5MEqwMaMPCsNM8IrMfq9-VmA6qjkwX5dgsdp3myDsx4G3czfJOApuEiJG_ORqBhVbdyifpj7RogF2lXXCCF-27avXjQP9kQtejuKX-LTmx-WQiDYMriPppddJOxrMt7OiLq-_WtXHUh9XBEcHAflo3GHZIM" alt="Foto profil Raka Pratama" class="w-full h-full object-cover">
+          </div>
+          <div class="min-w-0 flex-1 flex flex-col">
+            <p class="font-title text-title-sm text-on-surface-card" data-design-text-token="title-sm">Raka Pratama</p>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">raka.pratama@kampus.ac.id</p>
+          </div>
+          <span class="shrink-0 inline-flex items-center px-sm py-xs rounded-full bg-primary-soft text-on-primary-soft">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Google</span>
+          </span>
+        </div>
+
+        <!-- Simple Modern Form Inputs -->
+        <form id="profile-form" class="flex flex-col gap-lg" novalidate>
+          <!-- Required: Nomor WhatsApp -->
+          <div class="flex flex-col gap-xs">
+            <label for="whatsapp-input" class="flex items-center gap-xs font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              <span>Nomor WhatsApp</span>
+              <span class="text-lost-accent" aria-hidden="true">*</span>
+            </label>
+            <div class="flex items-center w-full bg-surface-muted/70 border border-transparent rounded-lg focus-within:bg-surface-card focus-within:border-primary focus-within:ring-2 focus-within:ring-primary-tint transition-colors duration-state-change ease-state-change overflow-hidden">
+              <div class="flex items-center pl-md pr-xs py-md shrink-0">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <circle cx="16" cy="16" r="16" fill="#25D366"></circle>
+                  <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M23.11 8.88A10.02 10.02 0 0 0 7.36 20.96L5.94 26.14l5.31-1.39a10.02 10.02 0 0 0 4.79 1.22h.01c5.53 0 10.03-4.5 10.03-10.03a9.97 9.97 0 0 0-2.97-7.06ZM16.05 24.28h-.01a8.32 8.32 0 0 1-4.24-1.16l-.3-.18-3.15.83.84-3.07-.2-.31a8.33 8.33 0 0 1 12.95-10.33 8.33 8.33 0 0 1-5.89 14.22Zm4.57-6.24c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.56.13-.17.25-.65.81-.79.98-.15.17-.29.19-.54.06-.25-.13-1.06-.39-2.01-1.24a7.54 7.54 0 0 1-1.39-1.73c-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.36-.77-1.86-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.42 1.02 2.59c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.1-.23-.17-.48-.29Z"></path>
+                </svg>
+              </div>
+              <input id="whatsapp-input" name="whatsapp" type="tel" inputmode="numeric" required placeholder="081234567890" class="w-full bg-transparent border-0 py-md pl-sm pr-md font-body text-body-md text-on-surface tabular-nums placeholder:text-on-surface-muted focus:ring-0 focus:outline-none">
+            </div>
+          </div>
+
+          <!-- Optional: NIM -->
+          <div class="flex flex-col gap-xs">
+            <label for="nim-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              NIM (Opsional)
+            </label>
+            <input id="nim-input" name="nim" type="text" placeholder="Masukkan NIM jika ada" class="w-full bg-surface-muted/70 border border-transparent rounded-lg py-md px-md font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface-card focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none transition-colors duration-state-change ease-state-change">
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- 3. Primary Full-Width Blue CTA Button at Bottom -->
+    <footer class="pt-md pb-sm">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" form="profile-form" class="w-full inline-flex items-center justify-center gap-sm px-xl py-lg rounded-lg bg-primary text-on-primary shadow-md hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan &amp; Lanjutkan</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>

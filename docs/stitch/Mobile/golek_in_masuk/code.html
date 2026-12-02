@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golek-In — Masuk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EEF0FF',
+        'on-primary-soft': '#003EA8',
+        'primary-tint': '#DBE1FF',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-subtle': '#F1F5F9',
+        'lost-soft': '#FFEDEA',
+        'on-lost-soft': '#93000B',
+        'lost-accent': '#DC2626',
+        'orange-soft': '#FFEDE7',
+        'on-orange-soft': '#A73A00',
+        'found-soft': '#EEF0FF',
+        'on-found-soft': '#003EA8',
+        'returned-soft': '#DCFCE7',
+        'on-returned-soft': '#166534',
+        'whatsapp': '#15803D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface-card text-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-gradient-to-b from-primary-soft/75 via-surface-card to-surface-card px-2xl py-3xl flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top spacer for vertical balance -->
+    <div aria-hidden="true" class="h-8"></div>
+
+    <!-- Centered Brand & Sign-In Action -->
+    <main class="flex flex-col items-center text-center gap-2xl">
+      <!-- 1. Centered minimalist geometric brand logo in primary blue -->
+      <div class="flex flex-col items-center gap-lg">
+        <div class="w-16 h-16 rounded-xl bg-primary flex items-center justify-center shadow-md" aria-hidden="true">
+          <svg class="w-9 h-9 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+            <circle cx="11" cy="11" r="2.2" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
+
+        <!-- 2. Bold app title & tagline -->
+        <div class="flex flex-col items-center gap-xs">
+          <h1 class="font-display text-display-lg-mobile text-on-surface tracking-tight" data-design-text-token="display-lg-mobile">Golek-In</h1>
+          <p class="font-title text-title-sm text-primary" data-design-text-token="title-sm">Ilang digolek i, Nemu di balekne.</p>
+        </div>
+      </div>
+
+      <!-- 3. Short helper subtitle -->
+      <p class="font-body text-body-md text-on-surface-muted max-w-xs text-pretty" data-design-text-token="body-md">
+        Temukan dan laporkan barang hilang di lingkungan kampus dengan cepat.
+      </p>
+
+      <!-- 4. Single prominent full-width Google Sign-In button -->
+      <!-- COMPONENT: button-with-icon -->
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-md px-xl py-lg rounded-lg bg-surface-card border border-outline shadow-sm hover:bg-surface active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.54-5.17 3.54-8.97z"></path>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"></path>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"></path>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+        </svg>
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Masuk dengan Google</span>
+      </button>
+    </main>
+
+    <!-- 5. Minimalist footer text at the bottom -->
+    <footer class="pt-2xl text-center">
+      <p class="font-body text-body-sm text-on-surface-muted max-w-xs mx-auto text-pretty" data-design-text-token="body-sm">
+        Khusus civitas akademika. Masuk untuk mulai mencari atau melapor.
+      </p>
+    </footer>
+
+  </div>
+
+
+</body></html>

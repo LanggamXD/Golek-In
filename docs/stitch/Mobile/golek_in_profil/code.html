@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golek-In — Profil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EEF0FF',
+        'on-primary-soft': '#003EA8',
+        'primary-tint': '#DBE1FF',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-subtle': '#F1F5F9',
+        'lost-soft': '#FFEDEA',
+        'on-lost-soft': '#93000B',
+        'lost-accent': '#DC2626',
+        'orange-soft': '#FFEDE7',
+        'on-orange-soft': '#A73A00',
+        'found-soft': '#EEF0FF',
+        'on-found-soft': '#003EA8',
+        'returned-soft': '#DCFCE7',
+        'on-returned-soft': '#166534',
+        'whatsapp': '#15803D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Top Header ("Profil" on left, subtle red "Keluar" on right) -->
+    <header class="sticky top-0 z-20 bg-surface/95 px-lg pt-lg pb-md flex items-center justify-between">
+      <h1 class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">Profil</h1>
+      <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-md text-lost-accent hover:bg-lost-soft/70 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lost-accent">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Keluar</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-lg pb-28 flex flex-col gap-xl">
+
+      <!-- 2. User Identity Card -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Identitas pengguna" class="flex items-center gap-md p-lg rounded-lg bg-surface-card border border-outline shadow-sm">
+        <!-- COMPONENT: avatar-image -->
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Foto profil Raka Pratama" class="w-14 h-14 rounded-full overflow-hidden border border-outline bg-primary-soft shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBy0SeIqVQAPDSjRpeFCUxGa81_GlJVug26S5zJ3IXTQ2vyYcuRgPciNDkGI6RfkXyi7S3cLNWBNStSYgltZb41r5MEqwMaMPCsNM8IrMfq9-VmA6qjkwX5dgsdp3myDsx4G3czfJOApuEiJG_ORqBhVbdyifpj7RogF2lXXCCF-27avXjQP9kQtejuKX-LTmx-WQiDYMriPppddJOxrMt7OiLq-_WtXHUh9XBEcHAflo3GHZIM" alt="Foto profil Raka Pratama" class="w-full h-full object-cover">
+        </div>
+        <div class="min-w-0 flex-1 flex flex-col gap-xs">
+          <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Raka Pratama</h2>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">raka.pratama@kampus.ac.id</p>
+        </div>
+      </section>
+
+      <!-- 3. Editable Form Section: "Informasi Kontak" -->
+      <section aria-labelledby="section-contact" class="flex flex-col gap-md">
+        <h2 id="section-contact" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Informasi Kontak</h2>
+
+        <form class="flex flex-col gap-lg p-lg rounded-lg bg-surface-card border border-outline shadow-sm" novalidate>
+          <!-- Input: Nomor WhatsApp * -->
+          <div class="flex flex-col gap-xs">
+            <label for="profile-wa" class="flex items-center gap-xs font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              <span>Nomor WhatsApp</span>
+              <span class="text-lost-accent" aria-hidden="true">*</span>
+            </label>
+            <div class="flex items-center w-full bg-surface-muted/70 border border-transparent rounded-lg focus-within:bg-surface-card focus-within:border-primary focus-within:ring-2 focus-within:ring-primary-tint transition-colors duration-state-change ease-state-change overflow-hidden">
+              <div class="flex items-center pl-md pr-xs py-md shrink-0">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <circle cx="16" cy="16" r="16" fill="#25D366"></circle>
+                  <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M23.11 8.88A10.02 10.02 0 0 0 7.36 20.96L5.94 26.14l5.31-1.39a10.02 10.02 0 0 0 4.79 1.22h.01c5.53 0 10.03-4.5 10.03-10.03a9.97 9.97 0 0 0-2.97-7.06ZM16.05 24.28h-.01a8.32 8.32 0 0 1-4.24-1.16l-.3-.18-3.15.83.84-3.07-.2-.31a8.33 8.33 0 0 1 12.95-10.33 8.33 8.33 0 0 1-5.89 14.22Zm4.57-6.24c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.56.13-.17.25-.65.81-.79.98-.15.17-.29.19-.54.06-.25-.13-1.06-.39-2.01-1.24a7.54 7.54 0 0 1-1.39-1.73c-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.36-.77-1.86-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.42 1.02 2.59c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.1-.23-.17-.48-.29Z"></path>
+                </svg>
+              </div>
+              <input id="profile-wa" name="whatsapp" type="tel" inputmode="numeric" required value="081234567890" class="w-full bg-transparent border-0 py-md pl-sm pr-md font-body text-body-md text-on-surface tabular-nums focus:ring-0 focus:outline-none">
+            </div>
+          </div>
+
+          <!-- Input: NIM (Opsional) -->
+          <div class="flex flex-col gap-xs">
+            <label for="profile-nim" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              NIM (Opsional)
+            </label>
+            <input id="profile-nim" name="nim" type="text" value="362358302011" class="w-full bg-surface-muted/70 border border-transparent rounded-lg py-md px-md font-body text-body-md text-on-surface tabular-nums focus:bg-surface-card focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none transition-colors duration-state-change ease-state-change">
+          </div>
+
+          <!-- Secondary/Outline Blue Button: Simpan Perubahan -->
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="submit" class="w-full inline-flex items-center justify-center px-xl py-md rounded-lg bg-surface-card border border-primary text-primary hover:bg-primary-soft/40 active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan Perubahan</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- 4. Section: "Riwayat Laporan Saya" -->
+      <section aria-labelledby="section-history" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 id="section-history" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Riwayat Laporan Saya</h2>
+          <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">2 laporan</span>
+        </div>
+
+        <div class="flex flex-col gap-md">
+          <!-- Card 1 (Active): Hilang + Tandai Sudah Kembali & Hapus (NO edit button) -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-md p-md rounded-lg bg-surface-card border border-outline shadow-sm">
+            <div class="flex items-center gap-md">
+              <div class="w-16 h-16 shrink-0 rounded-md bg-surface-muted overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZbXktJo4XvBDKQzx9jjHLDE5dyo5suoQWUvRW8A-643NV_1KXoSDX-2oo54exijEqa7Xjn0rmidxSlR4z63SkyJjltLGLbtZsjs6iNq-iNo7GZIYDVUk3W9XaMrq0cKbrv2HRnsaF2ctNcDbgOMd1K5_awt9K1cmvOFhr9NShytbqhDD59k9g5zdtwHMBxcpfXDKtt74NLYoNR7h347SkZ8VQA0DDy-7rX15N5yH8lYdNMrsGnw" alt="Flashdisk Sandisk Hitam 32GB" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <div class="flex items-start justify-between gap-sm">
+                  <h3 class="font-title text-title-sm text-on-surface-card" data-design-text-token="title-sm">Flashdisk Sandisk Hitam 32GB</h3>
+                  <!-- COMPONENT: badge-lost -->
+                  <span data-component-id="badge-lost" data-component-type="badge" data-component-variant="error" role="status" class="shrink-0 inline-flex items-center px-sm py-xs rounded-full bg-lost-soft text-on-lost-soft whitespace-nowrap">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Hilang</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">12 Okt 2026</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center gap-sm pt-sm border-t border-outline-subtle">
+              <button type="button" class="flex-1 inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-returned-soft text-on-returned-soft hover:opacity-90 active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Tandai Sudah Kembali</span>
+              </button>
+              <button type="button" aria-label="Hapus laporan Flashdisk Sandisk Hitam 32GB" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-surface-card border border-lost-soft text-on-lost-soft hover:bg-lost-soft/50 active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Hapus</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2 (Resolved): Sudah Kembali + Hapus only -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-md p-md rounded-lg bg-surface-card border border-outline shadow-sm">
+            <div class="flex items-center gap-md">
+              <div class="w-16 h-16 shrink-0 rounded-md bg-surface-muted overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_z46d3Mdxu0PlWTa3yw0_qwCYgXwwnbLzopAcpVhujzNK1ls7b_qh5pOv8wA7NZ3a32Dhu-nLmj3hjrje1UJREBoUsxb1NwIJ70bn9Sh-HF2P5XU3pm0UtVzs3ihG9B_0fg11e5HsQhzJ4mkjRnnztAyYvu4Cy0iCVEppK_nz-hCp-0CVOT0RwVPwaEbjjO58_WwfWxJWc8zfDLHIuudCxyyUVG0GgiVNaIxARNaTBg" alt="Kunci Motor Honda" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <div class="flex items-start justify-between gap-sm">
+                  <h3 class="font-title text-title-sm text-on-surface-card" data-design-text-token="title-sm">Kunci Motor Honda</h3>
+                  <!-- COMPONENT: badge-returned -->
+                  <span data-component-id="badge-returned" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center px-sm py-xs rounded-full bg-returned-soft text-on-returned-soft whitespace-nowrap">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Sudah Kembali</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">08 Okt 2026</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-end pt-sm border-t border-outline-subtle">
+              <button type="button" aria-label="Hapus laporan Kunci Motor Honda" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-surface-card border border-lost-soft text-on-lost-soft hover:bg-lost-soft/50 active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Hapus</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. Fixed Bottom Navigation Bar (Verbatim shell parity with Beranda; Profil active in primary blue) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-surface-card border-t border-outline px-2xl py-sm shadow-lg">
+      <div class="grid grid-cols-3 items-end">
+        <!-- Item 1: Beranda (Inactive) -->
+        <a href="#beranda" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Beranda</span>
+        </a>
+
+        <!-- Item 2: Center Elevated Circular "+" Button for Lapor -->
+        <div class="flex flex-col items-center justify-center gap-xs">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Lapor barang hilang atau temuan" class="-mt-7 inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg ring-4 ring-surface-card hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">add</span>
+          </button>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Lapor</span>
+        </div>
+
+        <!-- Item 3: Profil (Active Blue) -->
+        <a href="#profil" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-primary">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

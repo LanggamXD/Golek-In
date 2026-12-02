@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --on-surface-muted: #475569;
+  --outline: #e2e8f0;
+  --outline-subtle: #f1f5f9;
+
+  --primary: #2563eb;
+  --on-primary: #ffffff;
+  --primary-soft: #eef0ff;
+  --on-primary-soft: #003ea8;
+  --primary-tint: #dbe1ff;
+
+  /* Semantic status tokens */
+  --lost-soft: #ffedea;
+  --on-lost-soft: #93000b;
+  --lost-accent: #dc2626;
+
+  --found-soft: #eef0ff;
+  --on-found-soft: #003ea8;
+
+  --returned-soft: #dcfce7;
+  --on-returned-soft: #166534;
+
+  --whatsapp: #15803d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-on-surface-muted: var(--on-surface-muted);
+  --color-outline: var(--outline);
+  --color-outline-subtle: var(--outline-subtle);
+
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary-soft: var(--on-primary-soft);
+  --color-primary-tint: var(--primary-tint);
+
+  --color-lost-soft: var(--lost-soft);
+  --color-on-lost-soft: var(--on-lost-soft);
+  --color-lost-accent: var(--lost-accent);
+
+  --color-found-soft: var(--found-soft);
+  --color-on-found-soft: var(--on-found-soft);
+
+  --color-returned-soft: var(--returned-soft);
+  --color-on-returned-soft: var(--on-returned-soft);
+
+  --color-whatsapp: var(--whatsapp);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}

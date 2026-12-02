@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golek-In — Beranda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EEF0FF',
+        'on-primary-soft': '#003EA8',
+        'primary-tint': '#DBE1FF',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-subtle': '#F1F5F9',
+        'lost-soft': '#FFEDEA',
+        'on-lost-soft': '#93000B',
+        'lost-accent': '#DC2626',
+        'orange-soft': '#FFEDE7',
+        'on-orange-soft': '#A73A00',
+        'found-soft': '#EEF0FF',
+        'on-found-soft': '#003EA8',
+        'returned-soft': '#DCFCE7',
+        'on-returned-soft': '#166534',
+        'whatsapp': '#15803D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Compact Top Header (Logo & Title on left, circular avatar on right, NO bell icon) -->
+    <header class="sticky top-0 z-20 bg-surface/95 px-lg pt-lg pb-md flex items-center justify-between">
+      <div class="flex items-center gap-sm">
+        <div class="w-9 h-9 rounded-md bg-primary flex items-center justify-center shadow-sm" aria-hidden="true">
+          <svg class="w-5 h-5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+            <circle cx="11" cy="11" r="2.2" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
+        <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">Golek-In</span>
+      </div>
+
+      <!-- COMPONENT: avatar-image -->
+      <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Foto profil mahasiswa" class="w-9 h-9 rounded-full overflow-hidden border border-outline bg-primary-soft shrink-0 shadow-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBy0SeIqVQAPDSjRpeFCUxGa81_GlJVug26S5zJ3IXTQ2vyYcuRgPciNDkGI6RfkXyi7S3cLNWBNStSYgltZb41r5MEqwMaMPCsNM8IrMfq9-VmA6qjkwX5dgsdp3myDsx4G3czfJOApuEiJG_ORqBhVbdyifpj7RogF2lXXCCF-27avXjQP9kQtejuKX-LTmx-WQiDYMriPppddJOxrMt7OiLq-_WtXHUh9XBEcHAflo3GHZIM" alt="Foto profil mahasiswa" class="w-full h-full object-cover">
+      </div>
+    </header>
+
+    <main class="flex-1 px-lg pb-28 flex flex-col gap-xl">
+
+      <!-- 2. Search Bar -->
+      <section aria-label="Pencarian barang">
+        <!-- COMPONENT: searchbar-standard -->
+        <form id="search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full bg-surface-card border border-outline rounded-lg shadow-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary-tint transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted pl-lg pointer-events-none" aria-hidden="true">search</span>
+          <input id="search-input-01" type="search" aria-label="Cari barang hilang atau temuan" placeholder="Cari barang hilang atau temuan..." class="w-full bg-transparent border-0 py-md pl-sm pr-lg font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0 focus:outline-none">
+        </form>
+      </section>
+
+      <!-- 3. Two Side-by-Side Quick-Filter Cards/Buttons -->
+      <section aria-label="Filter status cepat">
+        <div class="grid grid-cols-2 gap-md items-stretch">
+          <button type="button" data-status-filter="Hilang" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" aria-pressed="false" class="quick-filter-btn h-full flex items-center gap-sm p-md rounded-lg bg-surface-card border border-outline shadow-sm text-left hover:border-primary-tint active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-9 h-9 shrink-0 rounded-md bg-orange-soft text-on-orange-soft flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search_off</span>
+            </div>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-title text-title-sm text-on-surface-card" data-design-text-token="title-sm">Barang Hilang</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">24 laporan</span>
+            </div>
+          </button>
+
+          <button type="button" data-status-filter="Temuan" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" aria-pressed="false" class="quick-filter-btn h-full flex items-center gap-sm p-md rounded-lg bg-surface-card border border-outline shadow-sm text-left hover:border-primary-tint active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-9 h-9 shrink-0 rounded-md bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            </div>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-title text-title-sm text-on-surface-card" data-design-text-token="title-sm">Barang Temuan</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">18 laporan</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Horizontal Scrollable Category Filter Chips -->
+      <section aria-label="Filter kategori" class="-mx-lg px-lg">
+        <div class="flex items-center gap-sm overflow-x-auto no-scrollbar pb-xs" role="tablist" aria-label="Kategori barang">
+          <!-- COMPONENT: chip-filter-active -->
+          <button data-category="Semua" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="category-chip shrink-0 inline-flex items-center justify-center px-lg py-sm rounded-full bg-primary text-on-primary shadow-sm whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Semua</span>
+          </button>
+
+          <!-- COMPONENT: chip-filter -->
+          <button data-category="Elektronik" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center px-lg py-sm rounded-full bg-surface-card text-on-surface-muted border border-outline hover:bg-surface-muted whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Elektronik</span>
+          </button>
+
+          <button data-category="Dompet/Tas" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center px-lg py-sm rounded-full bg-surface-card text-on-surface-muted border border-outline hover:bg-surface-muted whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Dompet/Tas</span>
+          </button>
+
+          <button data-category="Kartu/Identitas" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center px-lg py-sm rounded-full bg-surface-card text-on-surface-muted border border-outline hover:bg-surface-muted whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Kartu/Identitas</span>
+          </button>
+
+          <button data-category="Kunci" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center px-lg py-sm rounded-full bg-surface-card text-on-surface-muted border border-outline hover:bg-surface-muted whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Kunci</span>
+          </button>
+
+          <button data-category="Aksesoris" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center px-lg py-sm rounded-full bg-surface-card text-on-surface-muted border border-outline hover:bg-surface-muted whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Aksesoris</span>
+          </button>
+
+          <button data-category="Lainnya" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip shrink-0 inline-flex items-center justify-center px-lg py-sm rounded-full bg-surface-card text-on-surface-muted border border-outline hover:bg-surface-muted whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Lainnya</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Highlighted Section: "Mungkin ini yang kamu cari?" -->
+      <section aria-labelledby="section-matched" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 id="section-matched" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Mungkin ini yang kamu cari?</h2>
+          <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Cocok</span>
+        </div>
+
+        <div class="-mx-lg px-lg flex items-stretch gap-md overflow-x-auto no-scrollbar pb-xs">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-44 shrink-0 flex flex-col gap-sm p-md rounded-lg bg-surface-card border border-primary-tint shadow-sm">
+            <div class="w-full h-24 rounded-md bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrANKfcSVYMIwDwoO5bcFkq8brVPM4DTHPcQ9S54ilagjDMdY1rEFG6oVFH_mrYVlfBDnHYrUl5kwc8Z3iwXEvx_V7GTo-Ar2RG8OknoOH4ELNCS2a-e4_6qY3RqGYH5piCI4SXwaTj9oZxR4Om5H2q9nc_6GXGmlPKnglmB9tVYnSHgYKvREwzqCPwlxY7n4XeXEdGF-rlIHKSKxKeZITnqrphS1liFVQymjwf6_HlZGzeDhw" alt="Earbuds Putih Baseus" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="inline-flex items-center px-sm py-xs rounded-full bg-found-soft text-on-found-soft whitespace-nowrap">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Temuan</span>
+                </span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">1j lalu</span>
+              </div>
+              <h3 class="font-title text-title-sm text-on-surface-card" data-design-text-token="title-sm">Earbuds Putih Baseus</h3>
+              <div class="flex items-center gap-xs text-on-surface-muted">
+                <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Perpustakaan Lt. 1</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-44 shrink-0 flex flex-col gap-sm p-md rounded-lg bg-surface-card border border-primary-tint shadow-sm">
+            <div class="w-full h-24 rounded-md bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcf3Ih65Mxy4Stfjz8SAG7CEo-VIdCNkm1f3HH0mQmSOm1eeKS7GnHEJBwz9MrEeoUh96Rc99QfpIKRFEcOoDAqfWhJ6rntG1rTBRsaZizOCkItXHmkloeERzcUa3EqTqrhDcEgaqZbqFVr0ilmLGrNHJVbOHi3QP7jbLPGy2axLuhIYssmsAS3fdWO8z7dtAYaAgO2n9y4GT0ryeh-kUZIuSFxFQk46JPywSkyr0Z6BUiGg" alt="Tumbler Biru Navy" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="inline-flex items-center px-sm py-xs rounded-full bg-found-soft text-on-found-soft whitespace-nowrap">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Temuan</span>
+                </span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">3j lalu</span>
+              </div>
+              <h3 class="font-title text-title-sm text-on-surface-card" data-design-text-token="title-sm">Tumbler Biru Navy</h3>
+              <div class="flex items-center gap-xs text-on-surface-muted">
+                <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Kantin Teknik</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-44 shrink-0 flex flex-col gap-sm p-md rounded-lg bg-surface-card border border-primary-tint shadow-sm">
+            <div class="w-full h-24 rounded-md bg-primary-soft flex items-center justify-center overflow-hidden">
+              <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">badge</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="inline-flex items-center px-sm py-xs rounded-full bg-found-soft text-on-found-soft whitespace-nowrap">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Temuan</span>
+                </span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">4j lalu</span>
+              </div>
+              <h3 class="font-title text-title-sm text-on-surface-card" data-design-text-token="title-sm">KTM Fakultas MIPA</h3>
+              <div class="flex items-center gap-xs text-on-surface-muted">
+                <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Gedung Rektorat</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Main Feed Section: "Laporan Terbaru" -->
+      <section aria-labelledby="section-feed" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 id="section-feed" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Laporan Terbaru</h2>
+          <span id="feed-count" class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">4 laporan</span>
+        </div>
+
+        <div id="feed-list" class="flex flex-col gap-md">
+          <!-- Feed Card 1: Hilang (with photo) -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#detail-flashdisk" data-item-category="Elektronik" data-item-status="Hilang" data-item-title="Flashdisk Sandisk Hitam 32GB Lab Komputer Lt. 2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="feed-card flex items-center gap-md p-md rounded-lg bg-surface-card border border-outline shadow-sm hover:border-primary-tint active:scale-[0.99] transition-transform duration-state-change ease-state-change">
+            <div class="w-20 h-20 shrink-0 rounded-md bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZbXktJo4XvBDKQzx9jjHLDE5dyo5suoQWUvRW8A-643NV_1KXoSDX-2oo54exijEqa7Xjn0rmidxSlR4z63SkyJjltLGLbtZsjs6iNq-iNo7GZIYDVUk3W9XaMrq0cKbrv2HRnsaF2ctNcDbgOMd1K5_awt9K1cmvOFhr9NShytbqhDD59k9g5zdtwHMBxcpfXDKtt74NLYoNR7h347SkZ8VQA0DDy-7rX15N5yH8lYdNMrsGnw" alt="Flashdisk Sandisk Hitam 32GB" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <h3 class="font-title text-title-sm text-on-surface-card" data-design-text-token="title-sm">Flashdisk Sandisk Hitam 32GB</h3>
+                <!-- COMPONENT: badge-lost -->
+                <span data-component-id="badge-lost" data-component-type="badge" data-component-variant="error" role="status" class="shrink-0 inline-flex items-center px-sm py-xs rounded-full bg-lost-soft text-on-lost-soft whitespace-nowrap">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Hilang</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-xs text-on-surface-muted">
+                <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Lab Komputer Lt. 2</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">2 jam lalu</span>
+            </div>
+          </a>
+
+          <!-- Feed Card 2: Temuan (with photo) -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#detail-kunci" data-item-category="Kunci" data-item-status="Temuan" data-item-title="Kunci Motor Honda Parkiran Fakultas Ekonomi" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="feed-card flex items-center gap-md p-md rounded-lg bg-surface-card border border-outline shadow-sm hover:border-primary-tint active:scale-[0.99] transition-transform duration-state-change ease-state-change">
+            <div class="w-20 h-20 shrink-0 rounded-md bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_z46d3Mdxu0PlWTa3yw0_qwCYgXwwnbLzopAcpVhujzNK1ls7b_qh5pOv8wA7NZ3a32Dhu-nLmj3hjrje1UJREBoUsxb1NwIJ70bn9Sh-HF2P5XU3pm0UtVzs3ihG9B_0fg11e5HsQhzJ4mkjRnnztAyYvu4Cy0iCVEppK_nz-hCp-0CVOT0RwVPwaEbjjO58_WwfWxJWc8zfDLHIuudCxyyUVG0GgiVNaIxARNaTBg" alt="Kunci Motor Honda" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <h3 class="font-title text-title-sm text-on-surface-card" data-design-text-token="title-sm">Kunci Motor Honda</h3>
+                <!-- COMPONENT: badge-found -->
+                <span data-component-id="badge-found" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center px-sm py-xs rounded-full bg-found-soft text-on-found-soft whitespace-nowrap">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Temuan</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-xs text-on-surface-muted">
+                <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Parkiran Fakultas Ekonomi</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">45 menit lalu</span>
+            </div>
+          </a>
+
+          <!-- Feed Card 3: Sudah Kembali (clean blue category icon placeholder) -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#detail-dompet" data-item-category="Dompet/Tas" data-item-status="Sudah Kembali" data-item-title="Dompet Kulit Cokelat Masjid Kampus" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="feed-card flex items-center gap-md p-md rounded-lg bg-surface-card border border-outline shadow-sm hover:border-primary-tint active:scale-[0.99] transition-transform duration-state-change ease-state-change">
+            <div class="w-20 h-20 shrink-0 rounded-md bg-primary-soft flex items-center justify-center overflow-hidden">
+              <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">account_balance_wallet</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <h3 class="font-title text-title-sm text-on-surface-card" data-design-text-token="title-sm">Dompet Kulit Cokelat</h3>
+                <!-- COMPONENT: badge-returned -->
+                <span data-component-id="badge-returned" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center px-sm py-xs rounded-full bg-returned-soft text-on-returned-soft whitespace-nowrap">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Sudah Kembali</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-xs text-on-surface-muted">
+                <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Masjid Kampus</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">5 jam lalu</span>
+            </div>
+          </a>
+
+          <!-- Feed Card 4: Hilang (clean blue category icon placeholder) -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#detail-jamtangan" data-item-category="Aksesoris" data-item-status="Hilang" data-item-title="Jam Tangan Casio Hitam Lapangan Basket" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="feed-card flex items-center gap-md p-md rounded-lg bg-surface-card border border-outline shadow-sm hover:border-primary-tint active:scale-[0.99] transition-transform duration-state-change ease-state-change">
+            <div class="w-20 h-20 shrink-0 rounded-md bg-primary-soft flex items-center justify-center overflow-hidden">
+              <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">watch</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <h3 class="font-title text-title-sm text-on-surface-card" data-design-text-token="title-sm">Jam Tangan Casio Hitam</h3>
+                <!-- COMPONENT: badge-lost -->
+                <span data-component-id="badge-lost" data-component-type="badge" data-component-variant="error" role="status" class="shrink-0 inline-flex items-center px-sm py-xs rounded-full bg-lost-soft text-on-lost-soft whitespace-nowrap">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Hilang</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-xs text-on-surface-muted">
+                <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Lapangan Basket</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Kemarin</span>
+            </div>
+          </a>
+        </div>
+
+        <div id="empty-state" class="hidden py-3xl px-lg rounded-lg bg-surface-card border border-outline text-center flex-col items-center gap-sm">
+          <span class="material-symbols-outlined text-[32px] text-on-surface-muted" aria-hidden="true">search_off</span>
+          <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Belum ada laporan cocok</p>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Coba ubah kata kunci atau pilih kategori lain.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. Fixed Bottom Navigation Bar (Exactly 3 items: Beranda, elevated "+" Lapor, Profil) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-surface-card border-t border-outline px-2xl py-sm shadow-lg">
+      <div class="grid grid-cols-3 items-end">
+        <!-- Item 1: Beranda (Active Blue) -->
+        <a href="#beranda" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-primary">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Beranda</span>
+        </a>
+
+        <!-- Item 2: Center Elevated Circular "+" Button for Lapor -->
+        <div class="flex flex-col items-center justify-center gap-xs">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Lapor barang hilang atau temuan" class="-mt-7 inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg ring-4 ring-surface-card hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">add</span>
+          </button>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Lapor</span>
+        </div>
+
+        <!-- Item 3: Profil -->
+        <a href="#profil" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.category-chip');
+      const quickBtns = document.querySelectorAll('.quick-filter-btn');
+      const searchInput = document.getElementById('search-input-01');
+      const searchForm = document.getElementById('search-form');
+      const cards = document.querySelectorAll('.feed-card');
+      const feedCount = document.getElementById('feed-count');
+      const emptyState = document.getElementById('empty-state');
+
+      let activeCategory = 'Semua';
+      let activeStatus = null;
+      let searchQuery = '';
+
+      function applyFilters() {
+        let visible = 0;
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-item-category') || '';
+          const status = card.getAttribute('data-item-status') || '';
+          const title = (card.getAttribute('data-item-title') || '').toLowerCase();
+
+          const matchCat = activeCategory === 'Semua' || cat === activeCategory;
+          const matchStatus = !activeStatus || status === activeStatus;
+          const matchQuery = !searchQuery || title.includes(searchQuery);
+
+          if (matchCat && matchStatus && matchQuery) {
+            card.classList.remove('hidden');
+            visible += 1;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        feedCount.textContent = visible + ' laporan';
+        if (visible === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.getAttribute('data-category');
+          chips.forEach((c) => {
+            const isSelected = c === chip;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              c.className = 'category-chip shrink-0 inline-flex items-center justify-center px-lg py-sm rounded-full bg-primary text-on-primary shadow-sm whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            } else {
+              c.className = 'category-chip shrink-0 inline-flex items-center justify-center px-lg py-sm rounded-full bg-surface-card text-on-surface-muted border border-outline hover:bg-surface-muted whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      quickBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-status-filter');
+          activeStatus = activeStatus === target ? null : target;
+          quickBtns.forEach((b) => {
+            const isSelected = b.getAttribute('data-status-filter') === activeStatus;
+            b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            b.classList.toggle('border-primary', isSelected);
+            b.classList.toggle('bg-primary-soft/40', isSelected);
+            b.classList.toggle('border-outline', !isSelected);
+            b.classList.toggle('bg-surface-card', !isSelected);
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        applyFilters();
+      });
+
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+      });
+    })();
+  </script>
+
+
+</body></html>

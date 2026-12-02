@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golek-In — Buat Laporan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EEF0FF',
+        'on-primary-soft': '#003EA8',
+        'primary-tint': '#DBE1FF',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-subtle': '#F1F5F9',
+        'lost-soft': '#FFEDEA',
+        'on-lost-soft': '#93000B',
+        'lost-accent': '#DC2626',
+        'orange-soft': '#FFEDE7',
+        'on-orange-soft': '#A73A00',
+        'found-soft': '#EEF0FF',
+        'on-found-soft': '#003EA8',
+        'returned-soft': '#DCFCE7',
+        'on-returned-soft': '#166534',
+        'whatsapp': '#15803D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Top App Bar with Back Arrow & Title -->
+    <header class="sticky top-0 z-20 bg-surface-card border-b border-outline px-lg py-md flex items-center gap-md">
+      <!-- COMPONENT: button-icon-ghost -->
+      <a href="#beranda" data-component-id="button-icon-ghost" data-component-type="button" data-component-variant="tertiary" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface hover:bg-surface-muted active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Buat Laporan</h1>
+    </header>
+
+    <main class="flex-1 px-lg pt-lg pb-28 flex flex-col gap-xl">
+
+      <!-- 2. Segmented Control / Tab Toggle -->
+      <section aria-label="Jenis laporan">
+        <div role="tablist" aria-label="Pilih jenis laporan" class="grid grid-cols-2 gap-xs p-xs rounded-lg bg-surface-muted border border-outline">
+          <button type="button" role="tab" id="tab-lost" aria-selected="true" data-report-type="lost" class="report-tab py-sm px-md rounded-md bg-surface-card text-primary shadow-sm font-label text-label-lg text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Kehilangan Barang</span>
+          </button>
+          <button type="button" role="tab" id="tab-found" aria-selected="false" data-report-type="found" class="report-tab py-sm px-md rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-lg text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Menemukan Barang</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Clean Vertical Form -->
+      <form id="report-form" class="flex flex-col gap-lg" novalidate>
+
+        <!-- Nama Barang * -->
+        <div class="flex flex-col gap-sm">
+          <label for="item-name" class="flex items-center gap-xs font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+            <span>Nama Barang</span>
+            <span class="text-lost-accent" aria-hidden="true">*</span>
+          </label>
+          <input id="item-name" name="itemName" type="text" required placeholder="Contoh: Flashdisk Sandisk Hitam" class="w-full bg-surface-card border border-outline rounded-lg shadow-sm py-md px-lg font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none transition-colors duration-state-change ease-state-change">
+        </div>
+
+        <!-- Kategori * -->
+        <div class="flex flex-col gap-sm">
+          <label for="item-category" class="flex items-center gap-xs font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+            <span>Kategori</span>
+            <span class="text-lost-accent" aria-hidden="true">*</span>
+          </label>
+          <select id="item-category" name="category" required class="w-full bg-surface-card border border-outline rounded-lg shadow-sm py-md px-lg font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none transition-colors duration-state-change ease-state-change">
+            <option value disabled selected>Pilih kategori barang</option>
+            <option value="Elektronik">Elektronik</option>
+            <option value="Dompet/Tas">Dompet/Tas</option>
+            <option value="Kartu/Identitas">Kartu/Identitas</option>
+            <option value="Kunci">Kunci</option>
+            <option value="Aksesoris">Aksesoris</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+
+        <!-- Lokasi Kejadian * -->
+        <div class="flex flex-col gap-sm">
+          <label for="item-location" class="flex items-center gap-xs font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+            <span>Lokasi Kejadian</span>
+            <span class="text-lost-accent" aria-hidden="true">*</span>
+          </label>
+          <div class="relative flex items-center w-full bg-surface-card border border-outline rounded-lg shadow-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary-tint transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-primary pl-lg pointer-events-none" aria-hidden="true">location_on</span>
+            <input id="item-location" name="location" type="text" required placeholder="Contoh: Lab Komputer Lt. 2 / Parkiran" class="w-full bg-transparent border-0 py-md pl-sm pr-lg font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0 focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Tanggal & Waktu * -->
+        <div class="flex flex-col gap-sm">
+          <label for="item-datetime" class="flex items-center gap-xs font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+            <span>Tanggal &amp; Waktu</span>
+            <span class="text-lost-accent" aria-hidden="true">*</span>
+          </label>
+          <input id="item-datetime" name="datetime" type="datetime-local" required value="2026-12-02T14:30" class="w-full bg-surface-card border border-outline rounded-lg shadow-sm py-md px-lg font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none transition-colors duration-state-change ease-state-change">
+        </div>
+
+        <!-- Deskripsi & Ciri Khusus * -->
+        <div class="flex flex-col gap-sm">
+          <label for="item-description" class="flex items-center gap-xs font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+            <span>Deskripsi &amp; Ciri Khusus</span>
+            <span class="text-lost-accent" aria-hidden="true">*</span>
+          </label>
+          <textarea id="item-description" name="description" rows="3" required placeholder="Tuliskan warna, merek, atau ciri unik barang..." class="w-full bg-surface-card border border-outline rounded-lg shadow-sm py-md px-lg font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none transition-colors duration-state-change ease-state-change resize-none"></textarea>
+        </div>
+
+        <!-- Foto Barang (Opsional untuk kehilangan) -->
+        <div class="flex flex-col gap-sm">
+          <label id="photo-label" for="item-photo" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+            Foto Barang (Opsional untuk kehilangan)
+          </label>
+          <label for="item-photo" class="flex flex-col items-center justify-center gap-sm py-2xl px-lg rounded-lg bg-surface-card border-2 border-dashed border-outline hover:border-primary-tint hover:bg-primary-soft/20 cursor-pointer transition-colors duration-state-change ease-state-change text-center">
+            <div class="w-11 h-11 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">photo_camera</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Unggah foto (Maks. 2MB)</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Jika kosong, akan menggunakan ikon kategori</span>
+            </div>
+            <input id="item-photo" name="photo" type="file" accept="image/*" class="sr-only">
+          </label>
+        </div>
+
+      </form>
+    </main>
+
+    <!-- 4. Sticky Bottom Primary Blue Button -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-surface-card border-t border-outline px-lg py-md shadow-lg">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" form="report-form" class="w-full inline-flex items-center justify-center gap-sm px-xl py-lg rounded-lg bg-primary text-on-primary shadow-md hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Kirim Laporan</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.report-tab');
+      const photoLabel = document.getElementById('photo-label');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const type = tab.getAttribute('data-report-type');
+          tabs.forEach((t) => {
+            const isSelected = t === tab;
+            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              t.className = 'report-tab py-sm px-md rounded-md bg-surface-card text-primary shadow-sm font-label text-label-lg text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            } else {
+              t.className = 'report-tab py-sm px-md rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-lg text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            }
+          });
+          photoLabel.textContent = type === 'lost'
+            ? 'Foto Barang (Opsional untuk kehilangan)'
+            : 'Foto Barang (Disarankan untuk temuan)';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
