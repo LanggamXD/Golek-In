@@ -64,11 +64,10 @@ async function ProfileContent() {
       <AppNav avatarUrl={avatarUrl} fullName={fullName} />
 
       {/* Mobile Top Header (< 768px) */}
-      <header className="md:hidden sticky top-0 z-20 bg-background/95 backdrop-blur-sm px-4 pt-4 pb-3 flex items-center justify-between border-b border-outline-subtle">
+      <header className="md:hidden sticky top-0 z-20 bg-background/95 backdrop-blur-sm px-4 pt-4 pb-3 flex items-center border-b border-outline-subtle">
         <h1 className="font-display text-xl leading-7 tracking-[-0.2px] font-bold text-foreground">
           Profil
         </h1>
-        <SignOutButton variant="compact" />
       </header>
 
       <main className="flex-1 w-full max-w-md md:max-w-5xl mx-auto px-4 md:px-6 pt-5 md:pt-8 pb-28 md:pb-12">
@@ -97,7 +96,7 @@ async function ProfileContent() {
                 </div>
               </div>
 
-              <div className="hidden md:block pt-2 border-t border-outline-subtle">
+              <div className="pt-2 border-t border-outline-subtle">
                 <SignOutButton variant="full" />
               </div>
             </section>
