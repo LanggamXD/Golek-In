@@ -13,6 +13,7 @@ import {
   Settings,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { normalizeWhatsapp } from "@/lib/validators/profile";
 import { AppNav } from "@/components/AppNav";
 import { CategoryPlaceholder } from "@/components/CategoryPlaceholder";
 import { UserAvatar } from "@/components/profile/user-avatar";
@@ -61,19 +62,13 @@ function WhiteWhatsAppIcon({ className = "w-5 h-5" }: { className?: string }) {
 interface SmartActionButtonProps {
   isOwner: boolean;
   isResolved: boolean;
-  whatsappNumber: string | null;
-  reporterName: string;
-  typeLabel: string;
-  title: string;
+  whatsappHref: string | null;
 }
 
 function SmartActionButton({
   isOwner,
   isResolved,
-  whatsappNumber,
-  reporterName,
-  typeLabel,
-  title,
+  whatsappHref,
 }: SmartActionButtonProps) {
   if (isOwner) {
     return (
@@ -101,8 +96,7 @@ function SmartActionButton({
     );
   }
 
-  const sanitizedWa = (whatsappNumber ?? "").replace(/\D/g, "");
-  if (!sanitizedWa) {
+  if (!whatsappHref) {
     return (
       <button
         type="button"
@@ -115,12 +109,9 @@ function SmartActionButton({
     );
   }
 
-  const message = `Halo ${reporterName}, saya melihat laporan ${typeLabel} '${title}' di Golek-In. Boleh tanya info lebih lanjutnya?`;
-  const waHref = `https://wa.me/${sanitizedWa}?text=${encodeURIComponent(message)}`;
-
   return (
     <a
-      href={waHref}
+      href={whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
       className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-whatsapp text-on-primary font-display text-sm leading-5 font-semibold shadow-sm hover:opacity-95 active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp focus-visible:ring-offset-2"
@@ -161,7 +152,7 @@ async function ItemDetailContent({
     supabase
       .from("reports")
       .select(
-        "id, user_id, type, title, category, location, event_date, description, image_url, status, created_at, profiles(full_name, avatar_url, nim, whatsapp)"
+        "id, user_id, type, title, category, location, event_date, description, image_url, status, created_at, profiles(full_name, avatar_url, nim)"
       )
       .eq("id", id)
       .maybeSingle(),
@@ -218,13 +209,32 @@ async function ItemDetailContent({
     reporterProfile?.full_name?.trim() || "Mahasiswa Kampus";
   const reporterAvatarUrl = reporterProfile?.avatar_url ?? null;
   const reporterNim = reporterProfile?.nim?.trim() || null;
-  const reporterWhatsapp = reporterProfile?.whatsapp ?? null;
 
   const isLost = report.type === "lost";
   const isResolved = report.status === "resolved";
   const isOwner = report.user_id === user.id;
   const typeLabel = isLost ? "Barang Hilang" : "Barang Temuan";
   const formattedEventDate = formatEventDateWib(report.event_date);
+
+  // Minimize sensitive data exposure: only query & construct the wa.me link
+  // when the caller is authenticated, the report is active, and not the owner.
+  let whatsappHref: string | null = null;
+  if (user && report.status === "active" && !isOwner) {
+    const { data: contactProfile } = await supabase
+      .from("profiles")
+      .select("whatsapp")
+      .eq("id", report.user_id)
+      .maybeSingle();
+
+    const normalizedWa = normalizeWhatsapp(
+      contactProfile?.whatsapp ?? ""
+    ).replace(/\D/g, "");
+
+    if (/^628\d{7,12}$/.test(normalizedWa)) {
+      const message = `Halo ${reporterName}, saya melihat laporan ${typeLabel} '${report.title}' di Golek-In. Boleh tanya info lebih lanjutnya?`;
+      whatsappHref = `https://wa.me/${normalizedWa}?text=${encodeURIComponent(message)}`;
+    }
+  }
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col">
@@ -418,10 +428,7 @@ async function ItemDetailContent({
                 <SmartActionButton
                   isOwner={isOwner}
                   isResolved={isResolved}
-                  whatsappNumber={reporterWhatsapp}
-                  reporterName={reporterName}
-                  typeLabel={typeLabel}
-                  title={report.title}
+                  whatsappHref={whatsappHref}
                 />
               </div>
             </div>
@@ -435,10 +442,7 @@ async function ItemDetailContent({
           <SmartActionButton
             isOwner={isOwner}
             isResolved={isResolved}
-            whatsappNumber={reporterWhatsapp}
-            reporterName={reporterName}
-            typeLabel={typeLabel}
-            title={report.title}
+            whatsappHref={whatsappHref}
           />
         </div>
       </footer>

@@ -247,6 +247,7 @@ export function HomeFeed({
             <input
               type="text"
               inputMode="search"
+              maxLength={100}
               aria-label="Cari barang hilang atau temuan"
               placeholder="Cari barang hilang atau temuan..."
               value={searchInput}

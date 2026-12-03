@@ -5,10 +5,20 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import {
+  detectImageMimeFromBytes,
   IMAGE_MIME_TO_EXT,
   isAllowedReportImageType,
+  normalizeReportComparisonText,
   reportSchema,
+  type AllowedReportImageType,
 } from "@/lib/validators/report";
+import type { ReportType } from "@/types/database";
+
+const REPORT_COOLDOWN_MS = 60 * 1000; // 1 minute cooldown between submissions
+const REPORT_HOURLY_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+const REPORT_DAILY_WINDOW_MS = 24 * 60 * 60 * 1000; // 24 hours
+const MAX_REPORTS_PER_HOUR = 3;
+const MAX_REPORTS_PER_DAY = 5;
 
 export type ReportFieldErrors = {
   type?: string;
@@ -25,6 +35,101 @@ export type CreateReportResult = {
   error: string;
   fieldErrors?: ReportFieldErrors;
 };
+
+async function verifyUploadedReportImage(
+  file: File
+): Promise<AllowedReportImageType | null> {
+  if (!isAllowedReportImageType(file.type)) {
+    return null;
+  }
+
+  const headerBuffer = await file.slice(0, 12).arrayBuffer();
+  return detectImageMimeFromBytes(new Uint8Array(headerBuffer));
+}
+
+async function checkReportEligibilityAndSpam(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  userId: string,
+  candidate: { type: ReportType; title: string; location: string }
+): Promise<string | null> {
+  const now = Date.now();
+  const oneDayAgoIso = new Date(now - REPORT_DAILY_WINDOW_MS).toISOString();
+
+  const [
+    { data: profile, error: profileError },
+    { data: recentReports, error: recentError },
+  ] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("whatsapp")
+      .eq("id", userId)
+      .maybeSingle(),
+    supabase
+      .from("reports")
+      .select("id, type, title, location, status, created_at")
+      .eq("user_id", userId)
+      .gte("created_at", oneDayAgoIso)
+      .order("created_at", { ascending: false })
+      .limit(MAX_REPORTS_PER_DAY + 5),
+  ]);
+
+  if (profileError || recentError) {
+    return "Gagal memverifikasi status akun dan batas pengiriman laporan. Silakan coba lagi.";
+  }
+
+  if (!profile?.whatsapp?.trim()) {
+    return "Lengkapi nomor WhatsApp di profil terlebih dahulu sebelum membuat laporan.";
+  }
+
+  const reports = recentReports ?? [];
+
+  if (reports.length >= MAX_REPORTS_PER_DAY) {
+    return `Batas maksimal ${MAX_REPORTS_PER_DAY} laporan dalam 24 jam telah tercapai. Silakan coba lagi nanti.`;
+  }
+
+  const hourlyCutoffMs = now - REPORT_HOURLY_WINDOW_MS;
+  const hourlyCount = reports.filter((report) => {
+    const createdAtMs = Date.parse(report.created_at);
+    return !Number.isNaN(createdAtMs) && createdAtMs >= hourlyCutoffMs;
+  }).length;
+
+  if (hourlyCount >= MAX_REPORTS_PER_HOUR) {
+    return `Terlalu banyak laporan dalam 1 jam terakhir (maksimal ${MAX_REPORTS_PER_HOUR} laporan/jam). Silakan tunggu sebentar.`;
+  }
+
+  if (reports.length > 0) {
+    const latestCreatedAtMs = Date.parse(reports[0].created_at);
+    const elapsedMs = now - latestCreatedAtMs;
+    if (
+      !Number.isNaN(latestCreatedAtMs) &&
+      elapsedMs >= 0 &&
+      elapsedMs < REPORT_COOLDOWN_MS
+    ) {
+      const remainingSeconds = Math.max(
+        1,
+        Math.ceil((REPORT_COOLDOWN_MS - elapsedMs) / 1000)
+      );
+      return `Mohon tunggu ${remainingSeconds} detik sebelum mengirim laporan baru.`;
+    }
+  }
+
+  const normalizedTitle = normalizeReportComparisonText(candidate.title);
+  const normalizedLocation = normalizeReportComparisonText(candidate.location);
+
+  const hasDuplicateActiveReport = reports.some(
+    (report) =>
+      report.status === "active" &&
+      report.type === candidate.type &&
+      normalizeReportComparisonText(report.title) === normalizedTitle &&
+      normalizeReportComparisonText(report.location) === normalizedLocation
+  );
+
+  if (hasDuplicateActiveReport) {
+    return "Laporan aktif dengan barang dan lokasi yang sama sudah ada. Cek riwayat laporan di profilmu.";
+  }
+
+  return null;
+}
 
 export async function createReport(
   formData: FormData
@@ -86,28 +191,46 @@ export async function createReport(
     };
   }
 
-  let storagePath: string | null = null;
-  let publicUrl: string | null = null;
-
+  let verifiedImageType: AllowedReportImageType | null = null;
   if (parsed.data.image) {
-    const file = parsed.data.image;
-    if (!isAllowedReportImageType(file.type)) {
+    verifiedImageType = await verifyUploadedReportImage(parsed.data.image);
+    if (!verifiedImageType) {
+      const invalidImageMessage =
+        "File gambar tidak valid. Pastikan unggahan benar-benar berformat JPG, PNG, atau WEBP.";
       return {
         success: false,
-        error: "Format foto harus JPG, PNG, atau WEBP.",
+        error: invalidImageMessage,
         fieldErrors: {
-          image: "Format foto harus JPG, PNG, atau WEBP.",
+          image: invalidImageMessage,
         },
       };
     }
+  }
 
-    const ext = IMAGE_MIME_TO_EXT[file.type];
+  const spamError = await checkReportEligibilityAndSpam(supabase, user.id, {
+    type: parsed.data.type,
+    title: parsed.data.title,
+    location: parsed.data.location,
+  });
+
+  if (spamError) {
+    return {
+      success: false,
+      error: spamError,
+    };
+  }
+
+  let storagePath: string | null = null;
+  let publicUrl: string | null = null;
+
+  if (parsed.data.image && verifiedImageType) {
+    const ext = IMAGE_MIME_TO_EXT[verifiedImageType];
     storagePath = `${user.id}/${crypto.randomUUID()}.${ext}`;
 
     const { error: uploadError } = await supabase.storage
       .from("item-images")
-      .upload(storagePath, file, {
-        contentType: file.type,
+      .upload(storagePath, parsed.data.image, {
+        contentType: verifiedImageType,
         upsert: false,
       });
 
@@ -167,6 +290,14 @@ export type ReportMutationResult =
 function extractItemImagePath(imageUrl: string, userId: string): string | null {
   try {
     const parsedUrl = new URL(imageUrl);
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    if (supabaseUrl) {
+      const expectedOrigin = new URL(supabaseUrl).origin;
+      if (parsedUrl.origin !== expectedOrigin) {
+        return null;
+      }
+    }
+
     const marker = "/storage/v1/object/public/item-images/";
     const markerIndex = parsedUrl.pathname.indexOf(marker);
     if (markerIndex === -1) {
@@ -177,7 +308,10 @@ function extractItemImagePath(imageUrl: string, userId: string): string | null {
       parsedUrl.pathname.slice(markerIndex + marker.length)
     );
 
-    if (!relativePath.startsWith(`${userId}/`)) {
+    if (
+      relativePath.includes("..") ||
+      !relativePath.startsWith(`${userId}/`)
+    ) {
       return null;
     }
 
@@ -289,13 +423,15 @@ export async function deleteReport(
     };
   }
 
-  const { error: deleteError } = await supabase
+  const { data: deletedReport, error: deleteError } = await supabase
     .from("reports")
     .delete()
     .eq("id", validId)
-    .eq("user_id", user.id);
+    .eq("user_id", user.id)
+    .select("id")
+    .maybeSingle();
 
-  if (deleteError) {
+  if (deleteError || !deletedReport) {
     return {
       success: false,
       error: "Gagal menghapus laporan. Silakan coba lagi.",
@@ -311,6 +447,7 @@ export async function deleteReport(
 
   revalidatePath("/");
   revalidatePath("/profile");
+  revalidatePath(`/item/${validId}`);
 
   return { success: true };
 }

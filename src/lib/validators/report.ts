@@ -25,6 +25,89 @@ export function isAllowedReportImageType(
 }
 
 /**
+ * Inspects file header magic bytes to determine the actual image format
+ * (JPEG, PNG, or WEBP), preventing spoofed MIME types such as SVG/HTML.
+ */
+export function detectImageMimeFromBytes(
+  bytes: Uint8Array
+): AllowedReportImageType | null {
+  // JPEG: FF D8 FF
+  if (
+    bytes.length >= 3 &&
+    bytes[0] === 0xff &&
+    bytes[1] === 0xd8 &&
+    bytes[2] === 0xff
+  ) {
+    return "image/jpeg";
+  }
+
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  ) {
+    return "image/png";
+  }
+
+  // WEBP: "RIFF" .... "WEBP"
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  ) {
+    return "image/webp";
+  }
+
+  return null;
+}
+
+/**
+ * Strips invisible control characters and collapses redundant whitespace.
+ */
+export function sanitizeReportText(
+  value: string,
+  allowNewlines = false
+): string {
+  const withoutControl = allowNewlines
+    ? value.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, "")
+    : value.replace(/[\u0000-\u001F\u007F]/g, " ");
+
+  if (allowNewlines) {
+    return withoutControl
+      .replace(/[^\S\n]+/g, " ")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
+  return withoutControl.replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Normalizes text for duplicate report detection (case- and punctuation-insensitive).
+ */
+export function normalizeReportComparisonText(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+const HAS_ALPHANUMERIC = /[\p{L}\p{N}]/u;
+
+/**
  * Validates an uploaded report image file on both client and server.
  * Returns an Indonesian error message string if invalid, or null if valid.
  */
@@ -80,17 +163,31 @@ export const reportSchema = z
     }),
     title: z
       .string({ message: "Nama barang wajib diisi." })
-      .trim()
-      .min(3, "Nama barang minimal 3 karakter.")
-      .max(80, "Nama barang maksimal 80 karakter."),
+      .transform((val) => sanitizeReportText(val))
+      .pipe(
+        z
+          .string()
+          .min(3, "Nama barang minimal 3 karakter.")
+          .max(80, "Nama barang maksimal 80 karakter.")
+          .refine((val) => HAS_ALPHANUMERIC.test(val), {
+            message: "Nama barang harus berisi huruf atau angka yang valid.",
+          })
+      ),
     category: z.enum(REPORT_CATEGORIES, {
       message: "Pilih kategori barang yang valid.",
     }),
     location: z
       .string({ message: "Lokasi kejadian wajib diisi." })
-      .trim()
-      .min(3, "Lokasi kejadian minimal 3 karakter.")
-      .max(120, "Lokasi kejadian maksimal 120 karakter."),
+      .transform((val) => sanitizeReportText(val))
+      .pipe(
+        z
+          .string()
+          .min(3, "Lokasi kejadian minimal 3 karakter.")
+          .max(120, "Lokasi kejadian maksimal 120 karakter.")
+          .refine((val) => HAS_ALPHANUMERIC.test(val), {
+            message: "Lokasi kejadian harus berisi huruf atau angka yang valid.",
+          })
+      ),
     event_date: z
       .string({ message: "Tanggal & waktu kejadian wajib diisi." })
       .trim()
@@ -113,9 +210,17 @@ export const reportSchema = z
       .transform((val) => new Date(val).toISOString()),
     description: z
       .string({ message: "Deskripsi & ciri khusus wajib diisi." })
-      .trim()
-      .min(10, "Deskripsi & ciri khusus minimal 10 karakter.")
-      .max(1000, "Deskripsi & ciri khusus maksimal 1000 karakter."),
+      .transform((val) => sanitizeReportText(val, true))
+      .pipe(
+        z
+          .string()
+          .min(10, "Deskripsi & ciri khusus minimal 10 karakter.")
+          .max(1000, "Deskripsi & ciri khusus maksimal 1000 karakter.")
+          .refine((val) => HAS_ALPHANUMERIC.test(val), {
+            message:
+              "Deskripsi barang harus berisi keterangan huruf atau angka yang jelas.",
+          })
+      ),
     image: fileSchema,
   })
   .superRefine((data, ctx) => {

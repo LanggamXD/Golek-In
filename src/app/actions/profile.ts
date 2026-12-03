@@ -60,15 +60,17 @@ export async function updateProfile(
     };
   }
 
-  const { error: updateError } = await supabase
+  const { data: updatedProfile, error: updateError } = await supabase
     .from("profiles")
     .update({
       whatsapp: parsed.data.whatsapp,
       nim: parsed.data.nim,
     })
-    .eq("id", user.id);
+    .eq("id", user.id)
+    .select("id")
+    .maybeSingle();
 
-  if (updateError) {
+  if (updateError || !updatedProfile) {
     return {
       success: false,
       error: "Gagal menyimpan perubahan profil. Silakan coba lagi.",
@@ -87,6 +89,7 @@ export async function updateProfile(
 
 export async function signOutAction(): Promise<void> {
   const supabase = await createClient();
+  await supabase.auth.getUser();
   await supabase.auth.signOut();
   redirect("/login");
 }

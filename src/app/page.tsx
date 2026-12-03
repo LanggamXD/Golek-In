@@ -97,7 +97,7 @@ async function HomeContent({
   await connection();
 
   const resolvedParams = await searchParams;
-  const rawQuery = getSingleParam(resolvedParams.q).trim();
+  const rawQuery = getSingleParam(resolvedParams.q).trim().slice(0, 100);
   const activeType = parseFilterType(getSingleParam(resolvedParams.type));
   const activeCategory = parseFilterCategory(
     getSingleParam(resolvedParams.category)
