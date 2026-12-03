@@ -116,3 +116,5 @@ Proyek ini dikembangkan untuk memenuhi tugas mata kuliah **Teknologi Informasi**
 - **Langgam Rama Pratama**
 - **Najwa Indi Kartini**
 - **Wahyu Widiantara**
+---
+*TRPL - Politeknik Negeri Banyuwangi (2026)*
