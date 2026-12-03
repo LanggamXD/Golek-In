@@ -13,16 +13,16 @@ export const REPORT_CATEGORIES = [
 
 export type ReportCategory = (typeof REPORT_CATEGORIES)[number];
 
-export interface Profile {
+export type Profile = {
   id: string;
   full_name: string | null;
   avatar_url: string | null;
   whatsapp: string | null;
   nim: string | null;
   created_at: string;
-}
+};
 
-export interface Report {
+export type Report = {
   id: string;
   user_id: string;
   type: ReportType;
@@ -34,9 +34,9 @@ export interface Report {
   image_url: string | null;
   status: ReportStatus;
   created_at: string;
-}
+};
 
-export interface Database {
+export type Database = {
   public: {
     Tables: {
       profiles: {
@@ -98,9 +98,17 @@ export interface Database {
         ];
       };
     };
-    Views: Record<string, never>;
-    Functions: Record<string, never>;
-    Enums: Record<string, never>;
-    CompositeTypes: Record<string, never>;
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      [_ in never]: never;
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
   };
-}
+};
