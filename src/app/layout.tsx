@@ -15,9 +15,17 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Golek-In — Ilang digolek i, Nemu di balekne",
+  title: "Golek-In - Ilang digolek i, Nemu di balekne",
   description:
-    "Aplikasi web Lost & Found untuk melaporkan dan mencari barang hilang atau temuan di lingkungan kampus.",
+    "Platform Lost & Found kampus untuk melaporkan dan mencari barang hilang atau temuan dengan cepat, terhubung langsung via WhatsApp.",
+  openGraph: {
+    title: "Golek-In - Ilang digolek i, Nemu di balekne",
+    description:
+      "Platform Lost & Found kampus untuk melaporkan dan mencari barang hilang atau temuan dengan cepat, terhubung langsung via WhatsApp.",
+    type: "website",
+    locale: "id_ID",
+    siteName: "Golek-In",
+  },
 };
 
 export default function RootLayout({
@@ -30,7 +38,7 @@ export default function RootLayout({
       lang="id"
       className={`${plusJakartaSans.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
+      <body className="min-h-full flex flex-col bg-background text-foreground font-sans overflow-x-hidden">
         {children}
       </body>
     </html>

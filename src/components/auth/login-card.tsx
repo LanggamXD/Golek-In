@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -49,26 +50,16 @@ export function LoginCard() {
 
         {/* Centered Brand & Sign-In Action */}
         <main className="flex flex-col items-center text-center gap-6">
-          {/* 1. Centered minimalist geometric brand logo in primary blue */}
+          {/* 1. Centered brand logo */}
           <div className="flex flex-col items-center gap-4">
-            <div
-              className="w-16 h-16 rounded-[20px] bg-primary flex items-center justify-center shadow-md"
-              aria-hidden="true"
-            >
-              <svg
-                className="w-9 h-9 text-on-primary"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" />
-                <circle cx="11" cy="11" r="2.2" fill="currentColor" stroke="none" />
-              </svg>
-            </div>
+            <Image
+              src="/logo.png"
+              alt="Logo Golek-In"
+              width={68}
+              height={68}
+              className="object-contain"
+              priority
+            />
 
             {/* 2. Bold app title & tagline */}
             <div className="flex flex-col items-center gap-1">

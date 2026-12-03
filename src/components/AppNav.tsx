@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Plus, User } from "lucide-react";
@@ -24,30 +25,14 @@ export function AppNav({ avatarUrl = null, fullName = "Profil" }: AppNavProps) {
             href="/"
             className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 32 32"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <rect width="32" height="32" rx="10" fill="#2563EB" />
-              <circle
-                cx="14.5"
-                cy="14.5"
-                r="5.5"
-                stroke="#FFFFFF"
-                strokeWidth="2.5"
-              />
-              <path
-                d="M18.5 18.5L23 23"
-                stroke="#FFFFFF"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-              <circle cx="14.5" cy="14.5" r="1.75" fill="#FFFFFF" />
-            </svg>
+            <Image
+              src="/logo.png"
+              alt="Logo Golek-In"
+              width={32}
+              height={32}
+              className="object-contain"
+              priority
+            />
             <span className="font-display text-xl leading-7 tracking-[-0.3px] font-bold text-foreground">
               Golek-In
             </span>
