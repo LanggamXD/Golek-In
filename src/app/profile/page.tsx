@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
-import { ClipboardList } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { AppNav } from "@/components/AppNav";
 import { UserAvatar } from "@/components/profile/user-avatar";
 import { ProfileContactForm } from "@/components/profile/profile-contact-form";
+import { ProfileReportHistory } from "@/components/profile/profile-report-history";
 import { SignOutButton } from "@/components/profile/sign-out-button";
 
 export const metadata: Metadata = {
@@ -25,11 +25,20 @@ async function ProfileContent() {
     redirect("/login");
   }
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("full_name, avatar_url, whatsapp, nim")
-    .eq("id", user.id)
-    .maybeSingle();
+  const [{ data: profile }, { data: userReports }] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("full_name, avatar_url, whatsapp, nim")
+      .eq("id", user.id)
+      .maybeSingle(),
+    supabase
+      .from("reports")
+      .select(
+        "id, type, title, category, location, image_url, status, created_at"
+      )
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false }),
+  ]);
 
   const fullName =
     profile?.full_name ??
@@ -108,26 +117,21 @@ async function ProfileContent() {
             </section>
           </div>
 
-          {/* Right Column (~65% on desktop): Report History Placeholder */}
+          {/* Right Column (~65% on desktop): Report History */}
           <section aria-labelledby="section-history" className="flex flex-col gap-3">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <h2
                 id="section-history"
                 className="font-display text-lg leading-6 tracking-[-0.1px] font-bold text-foreground"
               >
                 Riwayat Laporan Saya
               </h2>
+              <span className="text-xs font-medium text-on-surface-muted tabular-nums">
+                {(userReports ?? []).length} laporan
+              </span>
             </div>
 
-            <div className="rounded-2xl bg-surface border border-outline shadow-sm p-8 text-center flex flex-col items-center justify-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-surface-muted flex items-center justify-center text-on-surface-muted">
-                <ClipboardList className="w-6 h-6" />
-              </div>
-              <p className="text-sm leading-5 text-on-surface-muted max-w-sm text-pretty">
-                Riwayat laporan akan tampil setelah fitur laporan dibuat di
-                Milestone 4 &amp; 6.
-              </p>
-            </div>
+            <ProfileReportHistory reports={userReports ?? []} />
           </section>
         </div>
       </main>

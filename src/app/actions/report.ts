@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import {
   IMAGE_MIME_TO_EXT,
@@ -155,4 +156,161 @@ export async function createReport(
   revalidatePath("/profile");
 
   redirect(`/item/${insertedReport.id}`);
+}
+
+const reportIdSchema = z.string().uuid("ID laporan tidak valid.");
+
+export type ReportMutationResult =
+  | { success: true }
+  | { success: false; error: string };
+
+function extractItemImagePath(imageUrl: string, userId: string): string | null {
+  try {
+    const parsedUrl = new URL(imageUrl);
+    const marker = "/storage/v1/object/public/item-images/";
+    const markerIndex = parsedUrl.pathname.indexOf(marker);
+    if (markerIndex === -1) {
+      return null;
+    }
+
+    const relativePath = decodeURIComponent(
+      parsedUrl.pathname.slice(markerIndex + marker.length)
+    );
+
+    if (!relativePath.startsWith(`${userId}/`)) {
+      return null;
+    }
+
+    return relativePath;
+  } catch {
+    return null;
+  }
+}
+
+export async function markReportResolved(
+  reportId: string
+): Promise<ReportMutationResult> {
+  const parsedId = reportIdSchema.safeParse(reportId);
+  if (!parsedId.success) {
+    return {
+      success: false,
+      error: "ID laporan tidak valid.",
+    };
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    return {
+      success: false,
+      error: "Sesi tidak valid. Silakan masuk kembali.",
+    };
+  }
+
+  const validId = parsedId.data;
+
+  const { data: updatedReport, error: updateError } = await supabase
+    .from("reports")
+    .update({ status: "resolved" })
+    .eq("id", validId)
+    .eq("user_id", user.id)
+    .select("id")
+    .maybeSingle();
+
+  if (updateError) {
+    return {
+      success: false,
+      error: "Gagal memperbarui status laporan. Silakan coba lagi.",
+    };
+  }
+
+  if (!updatedReport) {
+    return {
+      success: false,
+      error: "Laporan tidak ditemukan atau Anda tidak memiliki akses.",
+    };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/profile");
+  revalidatePath(`/item/${validId}`);
+
+  return { success: true };
+}
+
+export async function deleteReport(
+  reportId: string
+): Promise<ReportMutationResult> {
+  const parsedId = reportIdSchema.safeParse(reportId);
+  if (!parsedId.success) {
+    return {
+      success: false,
+      error: "ID laporan tidak valid.",
+    };
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    return {
+      success: false,
+      error: "Sesi tidak valid. Silakan masuk kembali.",
+    };
+  }
+
+  const validId = parsedId.data;
+
+  const { data: existingReport, error: fetchError } = await supabase
+    .from("reports")
+    .select("id, image_url")
+    .eq("id", validId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (fetchError) {
+    return {
+      success: false,
+      error: "Gagal memeriksa data laporan. Silakan coba lagi.",
+    };
+  }
+
+  if (!existingReport) {
+    return {
+      success: false,
+      error: "Laporan tidak ditemukan atau Anda tidak memiliki akses.",
+    };
+  }
+
+  const { error: deleteError } = await supabase
+    .from("reports")
+    .delete()
+    .eq("id", validId)
+    .eq("user_id", user.id);
+
+  if (deleteError) {
+    return {
+      success: false,
+      error: "Gagal menghapus laporan. Silakan coba lagi.",
+    };
+  }
+
+  if (existingReport.image_url) {
+    const filePath = extractItemImagePath(existingReport.image_url, user.id);
+    if (filePath) {
+      await supabase.storage.from("item-images").remove([filePath]);
+    }
+  }
+
+  revalidatePath("/");
+  revalidatePath("/profile");
+
+  return { success: true };
 }
